@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>এলাকার সেবা — Elakar Seba | এলাকার সব দরকার, এক app-এ</title>
+<meta name="description" content="ফেনী ও কুমিল্লার মানুষের জন্য কেনাবেচা, ফ্রি দান, বাসা ভাড়া, ৪৫টি হাসপাতাল/ক্লিনিক, রক্তদাতা, ২৯টি দর্শনীয় স্থান ও Facebook group/page — লিখুন অথবা বাংলায় বলুন, AI খুঁজে দেবে। Android app 1.0.3 download করুন।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#075e3a;--green2:#0e7a4d;--amber:#f5a623;--bg:#f4f7f2;--ink:#17301f;--muted:#5a6b5e;--line:#dce5dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Inter",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--green2);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;font-size:24px}
+.brand{font-size:22px;font-weight:800;color:var(--green)}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.nav .sp{flex:1}
+.langbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-family:inherit;font-weight:700;cursor:pointer;color:var(--green)}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#ffe9bd 0,transparent 55%),linear-gradient(160deg,#06402a,#0e7a4d 70%);color:#fff;padding:72px 0 64px}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:800;line-height:1.2}
+.hero h1 .amber{color:var(--amber)}
+.hero p{font-size:clamp(17px,2.4vw,21px);opacity:.94;max-width:640px;margin:18px 0 28px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:16px;padding:15px 26px;font-weight:800;font-size:17px}
+.btn-amber{background:var(--amber);color:#17301f;box-shadow:0 10px 24px rgba(245,166,35,.35)}
+.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 16px;font-size:14.5px;font-weight:600}
+section{padding:62px 0 8px}
+h2{font-size:clamp(27px,4vw,36px);font-weight:800;color:var(--green);margin-bottom:8px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 4px 18px rgba(7,94,58,.06)}
+.card .ic{font-size:36px;margin-bottom:12px}
+.card h3{font-size:20px;color:var(--green);margin-bottom:6px}
+.card p{color:var(--muted);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:st}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.step::before{counter-increment:st;content:counter(st);display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--amber);color:#17301f;font-weight:800;font-size:19px;margin-bottom:14px}
+.step h3{color:var(--green);margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.paycard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.paycard .ic{font-size:40px}
+.paycard h3{font-size:21px;margin:8px 0 4px}
+.soon{display:inline-block;background:#fff3e0;color:#b26a00;border-radius:999px;padding:3px 14px;font-size:13.5px;font-weight:800}
+.warn{background:#fff8ec;border:1.5px solid #ffd9a0;border-radius:18px;padding:18px 22px;margin-top:22px;font-weight:600;color:#7a4d00}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about .card p{font-size:16.5px;color:var(--ink)}
+.links{display:flex;flex-direction:column;gap:12px}
+.linkbtn{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:700;color:var(--ink);font-size:16.5px}
+.linkbtn:hover{border-color:var(--green2)}
+.dl{background:linear-gradient(160deg,#06402a,#0e7a4d);border-radius:26px;color:#fff;padding:44px 34px;text-align:center;margin:26px 0 10px}
+.dl h2{color:#fff}
+.dl p{opacity:.93;margin:10px auto 24px;max-width:560px}
+footer{margin-top:70px;background:#0b2e1f;color:#cfe6d8;padding:38px 0;font-size:15px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .sp{flex:1}
+footer a{color:#ffd98a}
+.en{display:none}
+body.lang-en .bn{display:none}
+body.lang-en .en{display:revert}
+</style>
+<link rel="canonical" href="https://elakar-seba-web.muse-bot-wake.workers.dev/"><meta property="og:url" content="https://elakar-seba-web.muse-bot-wake.workers.dev/"></head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">🏠</div>
+  <div class="brand">এলাকার সেবা<small>Elakar Seba</small></div>
+  <div class="sp"></div>
+  <button class="langbtn" onclick="document.body.classList.toggle('lang-en');this.textContent=document.body.classList.contains('lang-en')?'🌐 বাংলা':'🌐 English'">🌐 English</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1><span class="bn">এলাকার সব দরকার,<br><span class="amber">এক app-এ</span></span><span class="en">Everything your area needs,<br><span class="amber">in one app</span></span></h1>
+  <p><span class="bn">ফেনী ও কুমিল্লার মানুষের জন্য কেনাবেচা, ফ্রি দান, বাসা ভাড়া, ডাক্তার-হাসপাতাল, রক্তদাতা আর দর্শনীয় স্থান। লিখুন অথবা বাংলায় বলুন — AI খুঁজে দেবে, post-ও সাজিয়ে দেবে।</span><span class="en">Buy &amp; sell, free giveaways, house rent, doctors &amp; hospitals, blood donors and tourist places for Feni and Cumilla. Type or speak in Bangla — AI finds it and writes your post.</span></p>
+  <div class="btns">
+    <a class="btn btn-amber" href="https://elakar-seba-api.muse-bot-wake.workers.dev/download/elakar-seba.apk">⬇ <span class="bn">App download (1.0.3)</span><span class="en">Download the app (1.0.3)</span></a>
+    <a class="btn btn-ghost" href="#features"><span class="bn">কী কী আছে দেখুন</span><span class="en">See features</span></a>
+  </div>
+  <div class="badges">
+    <span class="badge">📍 <span class="bn">ফেনী ও কুমিল্লা</span><span class="en">Feni &amp; Cumilla</span></span>
+    <span class="badge">🎙 <span class="bn">বাংলা voice post</span><span class="en">Bangla voice posting</span></span>
+    <span class="badge">🤖 <span class="bn">AI সাজিয়ে দেয়</span><span class="en">AI writes for you</span></span>
+    <span class="badge">🎤 <span class="bn">বাংলায় বলুন, AI খুঁজে দেবে</span><span class="en">Speak Bangla, AI finds it</span></span>
+    <span class="badge">🏪 <span class="bn">দোকান — জামাকাপড় ও খাবার</span><span class="en">Shops — clothes &amp; food</span></span>
+    <span class="badge">🆓 <span class="bn">সাধারণ মানুষের জন্য ফ্রি</span><span class="en">Free for everyone</span></span>
+  </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2><span class="bn">app-এ যা যা পাবেন</span><span class="en">What's inside</span></h2>
+  <p class="sub"><span class="bn">এক app-এ এলাকার প্রতিদিনের সব দরকার — সহজ বাংলা, বড় বোতাম, বয়স্কদের জন্যও সহজ।</span><span class="en">Everyday local needs in one app — simple Bangla, big buttons, easy for elderly users too.</span></p>
+  <div class="grid">
+    <div class="card"><div class="ic">🛋️</div><h3><span class="bn">কেনাবেচা</span><span class="en">Buy &amp; sell</span></h3><p><span class="bn">কাছের মানুষের কাছ থেকে ভালো জিনিস কম দামে। জিনিস দেখে, হাতে পেয়ে টাকা দিন।</span><span class="en">Good used items nearby at fair prices. Inspect first, pay in hand.</span></p></div>
+    <div class="card"><div class="ic">🎁</div><h3><span class="bn">ফ্রি দান</span><span class="en">Free giveaway</span></h3><p><span class="bn">অপ্রয়োজনীয় জিনিস ফেলে না দিয়ে গরিব পরিবার, ছাত্র আর নতুন সংসারকে ফ্রি দিন।</span><span class="en">Give unused items free to poor families, students and new households.</span></p></div>
+    <div class="card"><div class="ic">🏠</div><h3><span class="bn">বাসা ভাড়া</span><span class="en">House rent</span></h3><p><span class="bn">বাড়িওয়ালা বাসা ভাড়ার post দেবেন, ভাড়াটিয়া এলাকা আর ভাড়া অনুযায়ী খুঁজবেন।</span><span class="en">Landlords post homes for rent; tenants search by area and budget.</span></p></div>
+    <div class="card"><div class="ic">🩺</div><h3><span class="bn">ডাক্তার ও হাসপাতাল</span><span class="en">Doctors &amp; hospitals</span></h3><p><span class="bn">ফেনী-কুমিল্লার ৪৫টি আসল হাসপাতাল/ক্লিনিকের যাচাই করা তথ্য — মুখে “বাচ্চার জ্বর” বললেও আসবে, tap করলেই call।</span><span class="en">45 verified hospitals/clinics in Feni &amp; Cumilla — say “baby fever” and tap to call.</span></p></div>
+    <div class="card"><div class="ic">🩸</div><h3><span class="bn">রক্তদাতা</span><span class="en">Blood donors</span></h3><p><span class="bn">রক্তদাতারা নাম লেখাবেন, দরকার হলে রক্তের গ্রুপ আর এলাকা দিয়ে খুঁজে সরাসরি কল করুন। রক্ত সবসময় ফ্রি।</span><span class="en">Donors register; find by blood group and area and call directly. Blood is always free.</span></p></div>
+    <div class="card"><div class="ic">🎙️</div><h3><span class="bn">Voice post + AI</span><span class="en">Voice post + AI</span></h3><p><span class="bn">“এই খাটটা বেচব, দাম পাঁচ হাজার” — বললেই AI শিরোনাম ও বিবরণ সাজিয়ে দেবে। কোনো code লাগবে না।</span><span class="en">Say “I want to sell this bed, price five thousand” and AI writes the listing. No codes needed.</span></p></div>
+    <div class="card"><div class="ic">🎤</div><h3><span class="bn">বাংলায় বলুন, AI খুঁজে দেবে</span><span class="en">Speak, AI will find it</span></h3><p><span class="bn">লিখতে হবে না — শুধু বাংলায় বলুন কী লাগবে, দাম আর এলাকাসহ। AI বুঝে খুঁজে দেবে, আমাদের ছোট্ট AI ম্যাসকট শুনবে আর খুঁজবে। যেমন: “৫ হাজারের মধ্যে খাট”, “ফেনী সদরে বাসা ভাড়া”, “কাছে শিশু ডাক্তার”, “O+ রক্তদাতা”, “ফ্রি বাচ্চাদের জামা”। App-এ এই উদাহরণগুলোতে চাপ দিলেও খুঁজবে।</span><span class="en">No typing — just say what you need, with price and area. AI understands and finds it, helped by our little AI mascot. Try: “Bed under 5,000”, “House rent in Feni Sadar”, “Child doctor near me”, “O+ blood donor”, “Free kids clothes”. Tapping these examples in the app searches too.</span></p></div>
+    <div class="card"><div class="ic">🏪</div><h3><span class="bn">দোকান — জামাকাপড় ও হোম ফুড</span><span class="en">Shops — clothes &amp; home food</span></h3><p><span class="bn">এলাকার অনলাইন দোকান: জামাকাপড় আর ঘরের খাবার। দোকানের ছবি, সময়, delivery আছে কিনা, rating — সব দেখে chat, call বা WhatsApp-এ order করুন। জিনিস হাতে পেয়ে টাকা দিন, আগে টাকা নয়।</span><span class="en">Local online shops for clothes and home food. See photos, hours, delivery and ratings, then order by chat, call or WhatsApp. Pay when you receive — never in advance.</span></p></div>
+    <div class="card"><div class="ic">💬</div><h3><span class="bn">Profile ছবি, Chat ও Rating</span><span class="en">Profile photo, chat &amp; ratings</span></h3><p><span class="bn">নিজের ছবি আর নাম দিন, app-এর ভিতরেই বিক্রেতার সাথে chat করুন, কেনাবেচার পর ⭐ rating আর review দিন। চাইলে Facebook link-ও যোগ করা যাবে (ইচ্ছে হলে)। ভালো বিক্রেতা চেনা সহজ হবে।</span><span class="en">Add your photo and name, chat with sellers inside the app, and leave ⭐ ratings and reviews after a deal. You can also add your Facebook link (optional). Good sellers become easy to spot.</span></p></div>
+    <div class="card"><div class="ic">🌿</div><h3><span class="bn">দর্শনীয় স্থান</span><span class="en">Tourist places</span></h3><p><span class="bn">ফেনী-কুমিল্লার ২৯টি ঘুরতে যাওয়ার জায়গা — কীভাবে যাবেন, Map button। নতুন জায়গা ছবি+address দিয়ে পাঠানো যাবে, যাচাইয়ের পর প্রকাশ হবে।</span><span class="en">29 places to visit in Feni &amp; Cumilla with directions and Map. Suggest new places with photo and address; published after verification.</span></p></div>
+    <div class="card"><div class="ic">👥</div><h3><span class="bn">Facebook group/page</span><span class="en">Facebook groups &amp; pages</span></h3><p><span class="bn">রক্তদাতা, কেনাবেচা, বাসা ভাড়া আর community-র ২৫টি আসল Facebook group/page link এক জায়গায়। নিজের group/page-ও পাঠাতে পারবেন।</span><span class="en">25 real Facebook group/page links for blood donors, buy/sell, rent and community in one place. Add your own too.</span></p></div>
+    <div class="card"><div class="ic">⭐</div><h3><span class="bn">Highlight post</span><span class="en">Highlight your post</span></h3><p><span class="bn">post ২-৩ দিন সবার উপরে রাখার option আসছে। Payment এখনো চালু হয়নি — এখন কোনো টাকা নেওয়া হচ্ছে না।</span><span class="en">Keep your post on top for 2–3 days (coming soon). Payment is not active yet — no money is taken now.</span></p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="bn">কীভাবে কাজ করে</span><span class="en">How it works</span></h2>
+  <p class="sub"><span class="bn">মাত্র তিন ধাপে post করুন, login ছাড়াই সব দেখতে পারবেন।</span><span class="en">Post in three steps; browse everything without login.</span></p>
+  <div class="steps">
+    <div class="step"><h3><span class="bn">এলাকা বাছুন</span><span class="en">Choose your area</span></h3><p><span class="bn">প্রথমে জেলা — ফেনী বা কুমিল্লা — তারপর আপনার উপজেলা। কাছের post আগে দেখবেন।</span><span class="en">Pick district — Feni or Cumilla — then your upazila. Nearby posts come first.</span></p></div>
+    <div class="step"><h3><span class="bn">বলুন বা লিখুন</span><span class="en">Speak or type</span></h3><p><span class="bn">ছবি তুলুন, বাংলায় বলুন। AI সুন্দর করে শিরোনাম ও বিবরণ সাজিয়ে দেবে।</span><span class="en">Take a photo and speak in Bangla. AI writes a clean title and description.</span></p></div>
+    <div class="step"><h3><span class="bn">দেখে কিনুন</span><span class="en">Meet and buy safely</span></h3><p><span class="bn">কল বা WhatsApp-এ কথা বলুন, জনসমাগমের জায়গায় দেখা করুন, জিনিস হাতে পেয়ে টাকা দিন।</span><span class="en">Call or WhatsApp, meet in a public place, inspect the item, then pay.</span></p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>💳 <span class="bn">পেমেন্ট</span><span class="en">Payments</span></h2>
+  <p class="sub"><span class="bn">দোকান ও featured post-এর জন্য online পেমেন্ট শীঘ্রই আসছে। সাধারণ কেনাবেচা ও ফ্রি দান সবসময় ফ্রি থাকবে।</span><span class="en">Online payment for shops and featured posts is coming soon. Ordinary buy/sell and free giveaways stay free.</span></p>
+  <div class="pay">
+    <div class="paycard"><div class="ic">📱</div><h3 style="color:#e2136e">bKash</h3><span class="soon"><span class="bn">শীঘ্রই আসছে</span><span class="en">Coming soon</span></span></div>
+    <div class="paycard"><div class="ic">💳</div><h3 style="color:#1a4fa0"><span class="bn">Card (কার্ড)</span><span class="en">Card</span></h3><span class="soon"><span class="bn">শীঘ্রই আসছে</span><span class="en">Coming soon</span></span></div>
+    <div class="paycard"><div class="ic">🅖</div><h3 style="color:#2e7d32">Google Pay</h3><span class="soon"><span class="bn">শীঘ্রই আসছে</span><span class="en">Coming soon</span></span></div>
+    <div class="paycard"><div class="ic">🅿️</div><h3 style="color:#003087">PayPal</h3><span class="soon"><span class="bn">শীঘ্রই আসছে</span><span class="en">Coming soon</span></span></div>
+  </div>
+  <div class="warn">⚠ <span class="bn">সাবধান: অচেনা মানুষকে আগে বিকাশে টাকা পাঠাবেন না। জিনিস দেখে, হাতে পেয়ে তারপর টাকা দিন।</span><span class="en">Careful: never send advance payment to strangers. Inspect the item, receive it, then pay.</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>ℹ <span class="bn">নির্মাতা সম্পর্কে</span><span class="en">About the creator</span></h2>
+  <p class="sub"><span class="bn">এলাকার মানুষের উপকারের জন্যই এই app।</span><span class="en">Built to help the people back home.</span></p>
+  <div class="about">
+    <div class="card">
+      <div class="ic">👨‍💻</div>
+      <h3>Foyez Ahmed</h3>
+      <p><span class="bn">বাংলাদেশি, এখন জার্মানিতে থাকেন। দূরে থাকলেও মন পড়ে থাকে দেশের এলাকায় — সেই ভালোবাসা থেকেই “এলাকার সেবা”।</span><span class="en">Bangladeshi, now living in Germany. Far from home, but his heart stays with his home area — that is where Elakar Seba comes from.</span></p>
+      <p style="margin-top:12px">🏠 <span class="bn">দেশের বাড়ি: বাকগ্রাম রাজপাড়া, আলকরা ইউনিয়ন, চৌদ্দগ্রাম, কুমিল্লা, বাংলাদেশ</span><span class="en">Home village: Bakgram Rajpara, Alkara Union, Chouddagram, Cumilla, Bangladesh</span></p>
+    </div>
+    <div class="links">
+      <a class="linkbtn" href="mailto:foyezahmed85@gmail.com">✉️ foyezahmed85@gmail.com</a>
+      <a class="linkbtn" href="https://www.facebook.com/FOYEZAHMED.EU/" target="_blank" rel="noopener">👍 <span class="bn">Facebook-এ Foyez Ahmed</span><span class="en">Foyez Ahmed on Facebook</span></a>
+      <a class="linkbtn" href="https://foyezahmed85-star.github.io/foyez-ai-voice-assistant/" target="_blank" rel="noopener">🖥️ <span class="bn">আমার PC app: Foyez AI Voice Assistant (Windows)</span><span class="en">My PC app: Foyez AI Voice Assistant (Windows)</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="dl">
+    <h2>⬇ <span class="bn">App download</span><span class="en">Download the app</span></h2>
+    <p><span class="bn">Android app 1.0.3 এখন download করা যাবে, শীঘ্রই Play Store-এও আসবে। ছোট ফোনেও চলবে, বাংলা ও English দুটোই আছে, email code দিয়ে login, নতুন version এলে app নিজে জানাবে (auto-update)।</span><span class="en">Android app 1.0.3 is ready to download now and coming to the Play Store soon. Runs on low-cost phones, Bangla &amp; English, email-code login, auto-update notifications.</span></p>
+    <a class="btn btn-amber" href="https://elakar-seba-api.muse-bot-wake.workers.dev/download/elakar-seba.apk">⬇ <span class="bn">এখনই download করুন (Android)</span><span class="en">Download now (Android)</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>🏠 <b>এলাকার সেবা</b> — <span class="bn">এলাকার সব দরকার, এক app-এ</span><span class="en">Everything your area needs, in one app</span></div>
+  <div class="sp"></div>
+  <div><span class="bn">বানিয়েছেন</span><span class="en">Made by</span> Foyez Ahmed · <a href="mailto:foyezahmed85@gmail.com">foyezahmed85@gmail.com</a></div>
+<div><a href="https://elakar-seba-web.muse-bot-wake.workers.dev/">🌐 https://elakar-seba-web.muse-bot-wake.workers.dev/</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https://elakar-seba-web.muse-bot-wake.workers.dev/" target="_blank" rel="noopener"><span class="bn">Facebook-এ share করুন</span><span class="en">Share on Facebook</span></a> · <a href="https://wa.me/?text=https://elakar-seba-web.muse-bot-wake.workers.dev/" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
+</body>
+</html>
